@@ -1,0 +1,29 @@
+[project]
+name = "cqa"
+version = "1.0.0"
+description = "Extract results from Siemens MRI Coil Customer QA PDF or XML files"
+readme = "README.md"
+authors = [
+    { name = "Stephen Wastling", email = "stephen.wastling@ed.ac.uk" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "pdfplumber>=0.11.10",
+]
+
+[project.scripts]
+cqa = "cqa.cqa:cli"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-console-scripts>=1.4.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.4",
+]
