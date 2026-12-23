@@ -346,7 +346,9 @@ def cli():
             tree = ET.parse(cqa_fp)
             root = tree.getroot()
 
-            cqa_datetime = dt.fromisoformat(root.attrib["Start"])
+            # remove the timezone information and microseconds as it's not needed
+            cqa_datetime = dt.fromisoformat(root.attrib["Start"]).replace(tzinfo=None).replace(microsecond=0)
+
             for child in root:
                 if "ID" in child.attrib:
                     # get the system ID
